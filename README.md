@@ -15,17 +15,17 @@ jobs:
   build:
     runs-on: macos-15
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7.0.1
     - name: Build
       run: swift build -v
     - name: Test
       run: swift test --enable-code-coverage
     - id: coverage
-      uses: codefiesta/swift-coverage-action@0.0.1
+      uses: codefiesta/swift-coverage-action@0.0.5
     - name: badge
       # Only run the badge update if we are pushing to main
       if: github.ref == 'refs/heads/main'
-      uses: schneegans/dynamic-badges-action@v1.7.0
+      uses: schneegans/dynamic-badges-action@v1.9.0
       with:
         auth: ${{secrets.GIST_SECRET}}
         gistID: <GIST_ID>
